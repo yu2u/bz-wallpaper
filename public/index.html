@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日壁纸</title>
+<style>
+  :root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--border:#e3e3e6}
+  html[data-theme="dark"]{--bg:#161617;--card:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;--border:#333336}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:18px 16px 6px}
+  header h1{font-size:20px;font-weight:600}
+  #themeBtn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+  main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
+  .hero{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card)}
+  .hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff}
+  .hero .cap .t{font-size:19px;font-weight:600}
+  .hero .cap .d{font-size:13px;opacity:.85;margin-top:3px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer}
+  .card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .card .m{padding:10px 12px}
+  .card .t{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .d{font-size:12px;color:var(--muted);margin-top:2px}
+  #modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:10;overflow:auto}
+  #modal.open{display:block}
+  #modal .box{max-width:1100px;margin:4vh auto;padding:0 14px 30px;color:#fff}
+  #modal img{width:100%;border-radius:10px;display:block}
+  #modal .t{font-size:18px;font-weight:600;margin-top:14px}
+  #modal .c{font-size:13px;opacity:.8;margin-top:5px;line-height:1.6}
+  #modal .row{display:flex;gap:10px;margin-top:14px}
+  #modal a.btn,#modal button.btn{background:#fff;color:#111;border:none;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;text-decoration:none}
+  .empty{color:var(--muted);text-align:center;padding:60px 0;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>每日壁纸</h1>
+  <button id="themeBtn" type="button">暗色</button>
+</header>
+<main>
+  <section class="hero" id="hero" hidden>
+    <img id="heroImg" alt="">
+    <div class="cap"><div class="t" id="heroTitle"></div><div class="d" id="heroDate"></div></div>
+  </section>
+  <section class="grid" id="grid"></section>
+  <div class="empty" id="empty" hidden>暂无壁纸</div>
+</main>
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <img id="mImg" alt="">
+    <div class="t" id="mTitle"></div>
+    <div class="c" id="mMeta"></div>
+    <div class="row">
+      <a class="btn" id="mDown" href="#" download>下载原图</a>
+      <button class="btn" id="mClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+<script>
+const root=document.documentElement;
+function applyTheme(t){root.dataset.theme=t;document.getElementById('themeBtn').textContent=(t==='dark'?'浅色':'暗色');try{localStorage.setItem('bz-theme',t)}catch(e){}}
+let saved='';try{saved=localStorage.getItem('bz-theme')||''}catch(e){}
+applyTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+document.getElementById('themeBtn').onclick=()=>applyTheme(root.dataset.theme==='dark'?'light':'dark');
+let items=[];
+function fmtDate(d){return d}
+function openModal(it){
+  document.getElementById('mImg').src=it.image;
+  document.getElementById('mTitle').textContent=it.title;
+  const meta=document.getElementById('mMeta');
+  meta.textContent='';
+  const line1=document.createElement('div');line1.textContent=it.date;meta.appendChild(line1);
+  if(it.copyright){const l2=document.createElement('div');l2.textContent='© '+it.copyright;meta.appendChild(l2);}
+  const dl=document.getElementById('mDown');dl.href=it.image;dl.setAttribute('download','bing-'+it.date+'.jpg');
+  document.getElementById('modal').classList.add('open');
+}
+document.getElementById('mClose').onclick=()=>document.getElementById('modal').classList.remove('open');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('open')});
+fetch('data/index.json').then(r=>r.json()).then(list=>{
+  items=list;
+  if(!list.length){document.getElementById('empty').hidden=false;return}
+  const first=list[0];
+  const hero=document.getElementById('hero');hero.hidden=false;
+  document.getElementById('heroImg').src=first.image;
+  document.getElementById('heroTitle').textContent=first.title;
+  document.getElementById('heroDate').textContent=first.date;
+  hero.onclick=()=>openModal(first);
+  const grid=document.getElementById('grid');
+  list.forEach(it=>{
+    const card=document.createElement('div');card.className='card';
+    const img=document.createElement('img');img.src=it.thumb;img.alt=it.title;img.loading='lazy';
+    const m=document.createElement('div');m.className='m';
+    const t=document.createElement('div');t.className='t';t.textContent=it.title;
+    const d=document.createElement('div');d.className='d';d.textContent=fmtDate(it.date);
+    m.appendChild(t);m.appendChild(d);card.appendChild(img);card.appendChild(m);
+    card.onclick=()=>openModal(it);
+    grid.appendChild(card);
+  });
+}).catch(()=>{document.getElementById('empty').hidden=false});
+</script>
+</body>
+</html>
