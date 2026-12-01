@@ -54,7 +54,9 @@
     <div class="t" id="mTitle"></div>
     <div class="c" id="mMeta"></div>
     <div class="row">
-      <a class="btn" id="mDown" href="#" download>下载原图</a>
+      <a class="btn" id="mD4k" href="#" target="_blank" rel="noopener">下载 4K</a>
+      <a class="btn" id="mD2k" href="#" target="_blank" rel="noopener">下载 2K</a>
+      <a class="btn" id="mD1080" href="#" target="_blank" rel="noopener">下载 1080P</a>
       <button class="btn" id="mClose" type="button">关闭</button>
     </div>
   </div>
@@ -66,15 +68,20 @@ let saved='';try{saved=localStorage.getItem('bz-theme')||''}catch(e){}
 applyTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 document.getElementById('themeBtn').onclick=()=>applyTheme(root.dataset.theme==='dark'?'light':'dark');
 let items=[];
+const BING='https://www.bing.com';
+const thumbOf=it=>BING+it.urlbase+'_1920x1080.jpg&w=400&h=225';
+const prevOf=it=>BING+it.urlbase+'_1920x1080.jpg';
 function fmtDate(d){return d}
 function openModal(it){
-  document.getElementById('mImg').src=it.image;
+  document.getElementById('mImg').src=prevOf(it);
   document.getElementById('mTitle').textContent=it.title;
   const meta=document.getElementById('mMeta');
   meta.textContent='';
   const line1=document.createElement('div');line1.textContent=it.date;meta.appendChild(line1);
   if(it.copyright){const l2=document.createElement('div');l2.textContent='© '+it.copyright;meta.appendChild(l2);}
-  const dl=document.getElementById('mDown');dl.href=it.image;dl.setAttribute('download','bing-'+it.date+'.jpg');
+  document.getElementById('mD4k').href=BING+it.urlbase+'_UHD.jpg';
+  document.getElementById('mD2k').href=BING+it.urlbase+'_UHD.jpg&w=2560&h=1440';
+  document.getElementById('mD1080').href=prevOf(it);
   document.getElementById('modal').classList.add('open');
 }
 document.getElementById('mClose').onclick=()=>document.getElementById('modal').classList.remove('open');
@@ -85,14 +92,14 @@ fetch('data/index.json').then(r=>r.json()).then(list=>{
   if(!list.length){document.getElementById('empty').hidden=false;return}
   const first=list[0];
   const hero=document.getElementById('hero');hero.hidden=false;
-  document.getElementById('heroImg').src=first.image;
+  document.getElementById('heroImg').src=prevOf(first);
   document.getElementById('heroTitle').textContent=first.title;
   document.getElementById('heroDate').textContent=first.date;
   hero.onclick=()=>openModal(first);
   const grid=document.getElementById('grid');
   list.forEach(it=>{
     const card=document.createElement('div');card.className='card';
-    const img=document.createElement('img');img.src=it.thumb;img.alt=it.title;img.loading='lazy';
+    const img=document.createElement('img');img.src=thumbOf(it);img.alt=it.title;img.loading='lazy';
     const m=document.createElement('div');m.className='m';
     const t=document.createElement('div');t.className='t';t.textContent=it.title;
     const d=document.createElement('div');d.className='d';d.textContent=fmtDate(it.date);

@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-Bing 每日壁纸归档（精简版，学 DailyWallpaperHub 的实现方式）
-- 调 Bing HPImageArchive 接口（mkt=zh-CN），一次取近 8 天
-- 每张存：原图 image.jpg（1920x1080）、缩略图 thumb.jpg（400x225）、meta.json
-- 重新生成 public/data/index.json 供画廊读取
-- 已归档的日期跳过下载，重复运行无副作用（幂等）
+Bing 每日壁纸索引维护（网页壳版）
+- 站点只存元数据，图片全部引用 Bing 服务器：预览与下载都走 bing.com 直链
+- 调 Bing HPImageArchive 接口（mkt=zh-CN），一次取近 8 天元数据
+- 缺失日期补进 public/data/index.json（字段 date/title/copyright/copyrightlink/urlbase）
+- 索引按日期倒序；重复运行无副作用（幂等）
+- 前端按 urlbase 拼各档地址：_UHD.jpg=4K、_UHD.jpg&w=2560&h=1440=2K、_1920x1080.jpg=1080P
 """
 import json
 import sys
 from pathlib import Path
 
 import requests
-from PIL import Image
 
 BING_API = "https://www.bing.com/HPImageArchive.aspx"
-BING_BASE = "https://www.bing.com"
-THUMB_SIZE = (400, 225)
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "public" / "wallpapers" / "bing"
+INDEX = ROOT / "public" / "data" / "index.json"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -43,70 +41,32 @@ def parse_title(copyright_text: str) -> str:
     return copyright_text.split(" (")[0].strip() or copyright_text.strip()
 
 
-def download(url: str, path: Path):
-    r = requests.get(url, headers=HEADERS, timeout=60)
-    r.raise_for_status()
-    path.write_bytes(r.content)
-
-
-def make_thumb(image_path: Path, thumb_path: Path):
-    with Image.open(image_path) as img:
-        img = img.convert("RGB")
-        img.thumbnail(THUMB_SIZE, Image.Resampling.LANCZOS)
-        img.save(thumb_path, "JPEG", quality=85)
-
-
-def rebuild_index():
-    entries = []
-    for meta_path in sorted(OUT.glob("*/meta.json"), reverse=True):
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        d = meta["date"]
-        entries.append({
-            "date": d,
-            "title": meta["title"],
-            "copyright": meta["copyright"],
-            "copyrightlink": meta.get("copyrightlink", ""),
-            "image": f"wallpapers/bing/{d}/image.jpg",
-            "thumb": f"wallpapers/bing/{d}/thumb.jpg",
-        })
-    data_dir = ROOT / "public" / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
-    (data_dir / "index.json").write_text(
-        json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
-    return entries
-
-
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 8
-    images = fetch_metadata(days)
+    entries = []
+    if INDEX.exists():
+        entries = json.loads(INDEX.read_text(encoding="utf-8"))
+    known = {e["date"] for e in entries}
     new_count = 0
-    for img in images:
+    for img in fetch_metadata(days):
         date = parse_date(img["startdate"])
-        day_dir = OUT / date
-        image_path = day_dir / "image.jpg"
-        if image_path.exists() and (day_dir / "meta.json").exists():
-            print(f"[skip] {date} 已归档")
+        if date in known:
             continue
-        day_dir.mkdir(parents=True, exist_ok=True)
-        full_url = BING_BASE + img["urlbase"] + "_1920x1080.jpg"
-        print(f"[fetch] {date} {parse_title(img.get('copyright', ''))}")
-        download(full_url, image_path)
-        make_thumb(image_path, day_dir / "thumb.jpg")
-        meta = {
+        entries.append({
             "date": date,
             "title": parse_title(img.get("copyright", "")),
             "copyright": img.get("copyright", ""),
             "copyrightlink": img.get("copyrightlink", ""),
-            "url": full_url,
             "urlbase": img.get("urlbase", ""),
-            "startdate": img.get("startdate", ""),
-            "enddate": img.get("enddate", ""),
-        }
-        (day_dir / "meta.json").write_text(
-            json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        })
+        known.add(date)
         new_count += 1
-    entries = rebuild_index()
-    print(f"[done] 新增 {new_count} 张，归档共 {len(entries)} 张")
+        print(f"[add] {date} {entries[-1]['title']}")
+    entries.sort(key=lambda e: e["date"], reverse=True)
+    INDEX.parent.mkdir(parents=True, exist_ok=True)
+    INDEX.write_text(
+        json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[done] 新增 {new_count} 条，索引共 {len(entries)} 条")
 
 
 if __name__ == "__main__":
