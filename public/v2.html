@@ -68,7 +68,8 @@
   .pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .pager button:disabled{opacity:.35;cursor:default}
   .pager .gap{color:var(--muted);padding:0 2px}
-  .pager input{width:56px;background:none;color:var(--text);border:1px solid var(--border);border-radius:0;padding:6px 8px;font-size:13px;font-family:var(--serif);text-align:center}
+  .pager input{width:84px;box-sizing:border-box;background:none;color:var(--text);border:1px solid var(--border);border-radius:0;padding:6px 8px;font-size:13px;font-family:var(--serif);text-align:center;-webkit-appearance:none;appearance:none}
+  .pager input::-webkit-outer-spin-button,.pager input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .empty{color:var(--muted);text-align:center;padding:70px 0;font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.1em}
   /* ---------- 预览弹窗 ---------- */
   #modal{position:fixed;inset:0;background:rgba(16,13,10,.94);display:none;z-index:10;overflow:auto}
