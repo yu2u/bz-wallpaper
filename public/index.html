@@ -45,7 +45,8 @@
   .pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .pager button:disabled{opacity:.4;cursor:default}
   .pager .gap{color:var(--muted);padding:0 2px}
-  .pager input{width:56px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13px;text-align:center}
+  .pager input{width:84px;box-sizing:border-box;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13px;text-align:center;-webkit-appearance:none;appearance:none}
+  .pager input::-webkit-outer-spin-button,.pager input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   #modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:10;overflow:auto}
   #modal.open{display:block}
   #modal .box{max-width:1100px;margin:4vh auto;padding:0 14px 30px;color:#fff}
