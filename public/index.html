@@ -23,9 +23,10 @@
   .chip .n{opacity:.65;font-size:12px;margin-left:3px}
   .filterbar select{flex:0 0 auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer;max-width:42vw}
   main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
-  .hero{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card)}
-  .hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
-  .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;pointer-events:none}
+  .hero{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card);aspect-ratio:16/9}
+  .hero img.himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s linear}
+  .hero img.himg.on{opacity:1}
+  .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;pointer-events:none;z-index:1;transition:opacity .3s linear}
   .hero .cap .t{font-size:19px;font-weight:600}
   .hero .cap .d{font-size:13px;opacity:.85;margin-top:3px}
   .dots{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:2}
@@ -114,8 +115,9 @@
 <main>
   <div id="viewGallery">
     <section class="hero" id="hero" hidden>
-      <img id="heroImg" alt="">
-      <div class="cap"><div class="t" id="heroTitle"></div><div class="d" id="heroDate"></div></div>
+      <img id="heroImg" class="himg on" alt="">
+      <img id="heroImg2" class="himg" alt="">
+      <div class="cap" id="heroCap"><div class="t" id="heroTitle"></div><div class="d" id="heroDate"></div></div>
       <div class="dots" id="heroDots"></div>
     </section>
     <div class="countrow"><span class="count" id="countText"></span></div>
@@ -223,14 +225,27 @@ function renderFilters(){
 }
 
 /* 最近 8 天轮播 */
-let heroList=[],heroIdx=0,heroTimer=null;
+let heroList=[],heroIdx=0,heroTimer=null,heroLayer=0,heroStarted=false;
 function showHero(i){
   if(!heroList.length)return;
   heroIdx=(i+heroList.length)%heroList.length;
   const it=heroList[heroIdx];
-  $('heroImg').src=prevOf(it);
-  $('heroTitle').textContent=it.title;
-  $('heroDate').textContent=it.date+" · "+(heroIdx+1)+" / "+heroList.length;
+  const layers=[$('heroImg'),$('heroImg2')];
+  if(!heroStarted){
+    layers[0].src=prevOf(it);heroStarted=true;
+  }else{
+    const nxt=layers[1-heroLayer],curL=layers[heroLayer];
+    nxt.src=prevOf(it);
+    nxt.classList.add('on');curL.classList.remove('on');
+    heroLayer=1-heroLayer;
+  }
+  const cap=$('heroCap');
+  cap.style.opacity='0';
+  setTimeout(()=>{
+    $('heroTitle').textContent=it.title;
+    $('heroDate').textContent=it.date+" · "+(heroIdx+1)+" / "+heroList.length;
+    cap.style.opacity='1';
+  },300);
   const dots=$('heroDots');dots.textContent='';
   heroList.forEach((_,j)=>{const d=document.createElement('i');if(j===heroIdx)d.className='on';d.onclick=e=>{e.stopPropagation();showHero(j);restartHero()};dots.appendChild(d)});
 }
@@ -239,6 +254,7 @@ function startHero(){stopHero();heroTimer=setInterval(()=>{if(!document.hidden)s
 function restartHero(){startHero()}
 function setupHero(){
   heroList=items.slice(0,8);
+  heroList.forEach(it=>{const p=new Image();p.src=prevOf(it)});
   showHero(0);startHero();
   $('hero').addEventListener('pointerenter',stopHero);
   $('hero').addEventListener('pointerleave',startHero);
