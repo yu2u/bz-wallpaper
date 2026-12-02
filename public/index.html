@@ -9,26 +9,33 @@
   html[data-theme="dark"]{--bg:#161617;--card:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;--border:#333336}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-  header{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:18px 16px 6px}
-  header h1{font-size:20px;font-weight:600}
+  .topbar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--border)}
+  .topbar header{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:14px 16px 8px}
+  .topbar h1{font-size:20px;font-weight:600}
   .hrow{display:flex;gap:8px;align-items:center}
   .hbtn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
   .hbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  main{max-width:1200px;margin:0 auto;padding:10px 16px 40px}
-  .hero{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card)}
-  .hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
-  .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff}
-  .hero .cap .t{font-size:19px;font-weight:600}
-  .hero .cap .d{font-size:13px;opacity:.85;margin-top:3px}
-  .filters{margin-top:14px}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .filterbar{display:flex;gap:10px;align-items:center;max-width:1200px;margin:0 auto;padding:2px 16px 10px}
+  .chips{display:flex;gap:8px;overflow-x:auto;flex:1;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
   .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .chip .n{opacity:.65;font-size:12px;margin-left:3px}
-  .frow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
-  .frow select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .filterbar select{flex:0 0 auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer;max-width:42vw}
+  main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+  .hero{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card)}
+  .hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;pointer-events:none}
+  .hero .cap .t{font-size:19px;font-weight:600}
+  .hero .cap .d{font-size:13px;opacity:.85;margin-top:3px}
+  .hnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(0,0,0,.38);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+  .hnav.prev{left:10px}.hnav.next{right:10px}
+  .dots{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:2}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+  .dots i.on{background:#fff}
+  .countrow{display:flex;justify-content:flex-end;margin-top:12px}
   .count{font-size:13px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:10px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer}
   .card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
   .card .m{padding:10px 12px}
@@ -43,12 +50,17 @@
   #modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:10;overflow:auto}
   #modal.open{display:block}
   #modal .box{max-width:1100px;margin:4vh auto;padding:0 14px 30px;color:#fff}
+  #modal .imgwrap{position:relative}
   #modal img{width:100%;border-radius:10px;display:block}
+  .mnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(0,0,0,.42);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+  .mnav.prev{left:10px}.mnav.next{right:10px}
   #modal .t{font-size:18px;font-weight:600;margin-top:14px}
   #modal .c{font-size:13px;opacity:.8;margin-top:5px;line-height:1.6}
   #modal .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
   #modal button.btn{background:#fff;color:#111;border:none;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer}
   #modal button.btn:disabled{opacity:.55;cursor:default}
+  .prog{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:12px;overflow:hidden}
+  .prog .fl{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .15s}
   .empty{color:var(--muted);text-align:center;padding:60px 0;font-size:14px}
   .stats h2{font-size:16px;font-weight:600;margin:22px 0 10px}
   .stats h2:first-child{margin-top:6px}
@@ -65,32 +77,53 @@
   .rank .rd{font-size:12px;color:var(--muted);margin-top:2px}
   .rank .rn{font-size:13px;color:var(--muted);white-space:nowrap}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
-  @media(max-width:760px){.cols{grid-template-columns:1fr}}
   .accum{font-size:13px;color:var(--muted);padding:8px 0}
+  #sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20}
+  #sheet.open{display:block}
+  .sheetbox{position:absolute;left:0;right:0;bottom:0;background:var(--card);color:var(--text);border-radius:16px 16px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+  .sheetbox .sh-t{font-size:14px;color:var(--muted);margin-bottom:8px}
+  .sheetbox button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);padding:13px 4px;font-size:15px;color:var(--text);cursor:pointer}
+  .sheetbox button:last-child{border-bottom:none}
+  .sheetbox button .sub{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  @media(max-width:760px){
+    .cols{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+    .topbar h1{font-size:18px}
+    .hbtn{padding:6px 11px}
+    .hero .cap .t{font-size:16px}
+    .hnav{width:32px;height:32px;font-size:19px}
+    .bar .lb{flex-basis:64px}
+    .rank img{width:72px}
+    #modal .box{margin:2vh auto}
+    .mnav{width:36px;height:36px;font-size:21px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>每日壁纸</h1>
-  <div class="hrow">
-    <button class="hbtn on" id="tabGallery" type="button">画廊</button>
-    <button class="hbtn" id="tabStats" type="button">榜单</button>
-    <button class="hbtn" id="themeBtn" type="button">暗色</button>
+<div class="topbar">
+  <header>
+    <h1>每日壁纸</h1>
+    <div class="hrow">
+      <button class="hbtn on" id="tabGallery" type="button">画廊</button>
+      <button class="hbtn" id="tabStats" type="button">榜单</button>
+      <button class="hbtn" id="themeBtn" type="button">暗色</button>
+    </div>
+  </header>
+  <div class="filterbar" id="filterbar">
+    <div class="chips" id="topicChips"></div>
+    <select id="regionSel" aria-label="地区"></select>
   </div>
-</header>
+</div>
 <main>
   <div id="viewGallery">
     <section class="hero" id="hero" hidden>
       <img id="heroImg" alt="">
+      <button class="hnav prev" id="heroPrev" type="button" aria-label="上一张">‹</button>
+      <button class="hnav next" id="heroNext" type="button" aria-label="下一张">›</button>
       <div class="cap"><div class="t" id="heroTitle"></div><div class="d" id="heroDate"></div></div>
+      <div class="dots" id="heroDots"></div>
     </section>
-    <div class="filters">
-      <div class="chips" id="topicChips"></div>
-      <div class="frow">
-        <select id="regionSel" aria-label="地区"></select>
-        <span class="count" id="countText"></span>
-      </div>
-    </div>
+    <div class="countrow"><span class="count" id="countText"></span></div>
     <section class="grid" id="grid"></section>
     <div class="empty" id="empty" hidden>暂无壁纸</div>
     <nav class="pager" id="pager"></nav>
@@ -113,9 +146,14 @@
 </main>
 <div id="modal" role="dialog" aria-modal="true">
   <div class="box">
-    <img id="mImg" alt="">
+    <div class="imgwrap">
+      <img id="mImg" alt="">
+      <button class="mnav prev" id="mPrev" type="button" aria-label="上一张">‹</button>
+      <button class="mnav next" id="mNext" type="button" aria-label="下一张">›</button>
+    </div>
     <div class="t" id="mTitle"></div>
     <div class="c" id="mMeta"></div>
+    <div class="prog" id="prog" hidden><div class="fl" id="progFl"></div></div>
     <div class="row">
       <button class="btn" id="mD4k" type="button">下载 4K</button>
       <button class="btn" id="mD2k" type="button">下载 2K</button>
@@ -124,6 +162,7 @@
     </div>
   </div>
 </div>
+<div id="sheet"><div class="sheetbox" id="sheetBox"></div></div>
 <script>
 const root=document.documentElement;
 function applyTheme(t){root.dataset.theme=t;document.getElementById('themeBtn').textContent=(t==='dark'?'浅色':'暗色');try{localStorage.setItem('bz-theme',t)}catch(e){}}
@@ -135,8 +174,9 @@ const BING='https://www.bing.com';
 const thumbOf=it=>BING+it.urlbase+'_1920x1080.jpg&w=400&h=225';
 const prevOf=it=>BING+it.urlbase+'_1920x1080.jpg';
 const PAGE_SIZE=24, POP_THRESHOLD=100;
+const isMobile=()=>matchMedia('(pointer: coarse)').matches||innerWidth<760;
+function devRes(){const d=devicePixelRatio||1;return[Math.round(screen.width*d),Math.round(screen.height*d)]}
 
-/* 分类规则：按标题关键词归类（题材按顺序命中第一个，地区同理） */
 const TOPIC_RULES=[
  ["动物",["企鹅","熊","鸟","鸮","雀","燕","鹦鹉","蜂鸟","树懒","水母","蝶","鸬鹚","鹰","鹿","狐","狼","大象","象群","狮","虎","豹","骏马","野马","牛群","绵羊","山羊","兔","松鼠","浣熊","考拉","袋鼠","斑马","长颈鹿","犀牛","河马","鳄鱼","孔雀","天鹅","猫头鹰","海鸥","信天翁","鲸","鲨","海豚","海豹","海狮","乌龟","海龟","青蛙","蝴蝶","蜜蜂","水獭","海獭","驼鹿","麋鹿","驯鹿","羚羊","瞪羚","角马","水牛","牦牛","猴","猿","鸭","鹅","鹤","鹭","鹳","鹈鹕","蜥蜴","昆虫","萤火虫","动物","野生","鸟类","鱼群"]],
  ["星空",["星空","银河","极光","星轨","满月","月亮","月食","日食","流星","星系","宇宙","星球","天文","繁星","星辰","北极光","南极光","火箭","航天","空间站","月球"]],
@@ -160,6 +200,7 @@ function classify(rules,title,fallback){for(const[name,kws]of rules){for(const k
 const topicOf=t=>classify(TOPIC_RULES,t,"其他风光");
 const regionOf=t=>classify(REGION_RULES,t,"其他地区");
 function placeOf(title){for(const[,kws]of REGION_RULES){for(const k of kws){if(title.includes(k))return k}}return ""}
+
 
 function hit(date,type){
   try{fetch('/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:date,type:type}),keepalive:true}).catch(()=>{})}catch(e){}
@@ -185,17 +226,38 @@ function renderFilters(){
   sel.value=state.region;
   sel.onchange=()=>{state.region=sel.value;state.page=1;render()};
 }
+
+/* 最近 8 天轮播 */
+let heroList=[],heroIdx=0,heroTimer=null;
+function showHero(i){
+  if(!heroList.length)return;
+  heroIdx=(i+heroList.length)%heroList.length;
+  const it=heroList[heroIdx];
+  $('heroImg').src=prevOf(it);
+  $('heroTitle').textContent=it.title;
+  $('heroDate').textContent=it.date+" · "+(heroIdx+1)+" / "+heroList.length;
+  const dots=$('heroDots');dots.textContent='';
+  heroList.forEach((_,j)=>{const d=document.createElement('i');if(j===heroIdx)d.className='on';d.onclick=e=>{e.stopPropagation();showHero(j);restartHero()};dots.appendChild(d)});
+}
+function stopHero(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}
+function startHero(){stopHero();heroTimer=setInterval(()=>{if(!document.hidden)showHero(heroIdx+1)},5000)}
+function restartHero(){startHero()}
+function setupHero(){
+  heroList=items.slice(0,8);
+  showHero(0);startHero();
+  $('heroPrev').onclick=e=>{e.stopPropagation();showHero(heroIdx-1);restartHero()};
+  $('heroNext').onclick=e=>{e.stopPropagation();showHero(heroIdx+1);restartHero()};
+  $('hero').addEventListener('pointerenter',stopHero);
+  $('hero').addEventListener('pointerleave',startHero);
+  $('hero').onclick=()=>{if(heroList[heroIdx])openModal(heroList[heroIdx],filtered())};
+}
+
 function render(){
   renderFilters();
   const list=filtered();
   const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));
   if(state.page>pages)state.page=pages;
-  const hero=$('hero');
-  if(state.topic==="全部"&&state.region==="全部"&&state.page===1&&items.length){
-    const f=items[0];hero.hidden=false;
-    $('heroImg').src=prevOf(f);$('heroTitle').textContent=f.title;$('heroDate').textContent=f.date;
-    hero.onclick=()=>openModal(f);
-  }else hero.hidden=true;
+  $('hero').hidden=!(state.topic==="全部"&&state.region==="全部"&&state.page===1&&heroList.length);
   $('countText').textContent="共 "+list.length+" 张 · 第 "+state.page+"/"+pages+" 页";
   const grid=$('grid');grid.textContent='';
   list.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE).forEach(it=>{
@@ -205,7 +267,7 @@ function render(){
     const t=document.createElement('div');t.className='t';t.textContent=it.title;
     const d=document.createElement('div');d.className='d';d.textContent=it.date+" · "+it._topic+" · "+it._region;
     m.appendChild(t);m.appendChild(d);card.appendChild(img);card.appendChild(m);
-    card.onclick=()=>openModal(it);
+    card.onclick=()=>openModal(it,filtered());
     grid.appendChild(card);
   });
   $('empty').hidden=list.length>0;
@@ -232,39 +294,105 @@ function renderPager(pages){
   nav.appendChild(inp);nav.appendChild(go);
 }
 
-let cur=null;
-function openModal(it){
+/* 预览（含上一张/下一张） */
+let cur=null,navList=[],navIdx=-1;
+function renderModal(){
+  const it=navList[navIdx];if(!it)return;
   cur=it;
   $('mImg').src=prevOf(it);
   $('mTitle').textContent=it.title;
   const meta=$('mMeta');meta.textContent='';
-  const l1=document.createElement('div');l1.textContent=it.date+" · "+it._topic+" · "+it._region;meta.appendChild(l1);
+  const l1=document.createElement('div');l1.textContent=it.date+" · "+it._topic+" · "+it._region+" · "+(navIdx+1)+" / "+navList.length;meta.appendChild(l1);
   if(it.copyright){const l2=document.createElement('div');l2.textContent=it.copyright;meta.appendChild(l2)}
-  $('modal').classList.add('open');
+  $('mPrev').style.display=navList.length>1?'':'none';
+  $('mNext').style.display=navList.length>1?'':'none';
+  $('modal').scrollTop=0;
   hit(it.date,'view');
+  [navIdx-1,navIdx+1].forEach(j=>{if(navList[j]){const p=new Image();p.src=prevOf(navList[j])}});
 }
-async function download(res){
-  if(!cur)return;
-  const btn=$('mD'+res),url=BING+cur.urlbase+(res==='4k'?'_UHD.jpg':res==='2k'?'_UHD.jpg&w=2560&h=1440':'_1920x1080.jpg');
-  hit(cur.date,'dl');
-  const old=btn.textContent;btn.disabled=true;btn.textContent='下载中…';
-  try{
-    const r=await fetch(url);if(!r.ok)throw new Error('bad');
-    const blob=await r.blob();
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='bing-'+cur.date+'-'+res+'.jpg';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  }catch(e){window.open(url,'_blank','noopener')}
-  btn.disabled=false;btn.textContent=old;
+function openModal(it,list){
+  navList=(list&&list.length)?list:items;
+  navIdx=navList.indexOf(it);
+  if(navIdx<0){navList=items;navIdx=items.indexOf(it)}
+  $('modal').classList.add('open');
+  renderModal();
 }
-$('mD4k').onclick=()=>download('4k');
-$('mD2k').onclick=()=>download('2k');
-$('mD1080').onclick=()=>download('1080');
+function stepModal(d){if(navList.length>1){navIdx=(navIdx+d+navList.length)%navList.length;renderModal()}}
+$('mPrev').onclick=()=>stepModal(-1);
+$('mNext').onclick=()=>stepModal(1);
 $('mClose').onclick=()=>$('modal').classList.remove('open');
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});
+document.addEventListener('keydown',e=>{
+  if(!$('modal').classList.contains('open'))return;
+  if(e.key==='Escape')$('modal').classList.remove('open');
+  if(e.key==='ArrowLeft')stepModal(-1);
+  if(e.key==='ArrowRight')stepModal(1);
+});
+
+/* 下载：真实进度（按已接收字节/总大小），移动端先选原图或适配本机 */
+function urlFor(res){
+  if(res==='4k')return BING+cur.urlbase+'_UHD.jpg';
+  if(res==='2k')return BING+cur.urlbase+'_UHD.jpg&w=2560&h=1440';
+  return BING+cur.urlbase+'_1920x1080.jpg';
+}
+const RES_LABEL={'4k':'4K · 3840×2160','2k':'2K · 2560×1440','1080':'1080P · 1920×1080'};
+let downloading=false;
+async function startDownload(url,suffix,btn){
+  if(downloading||!cur)return;
+  downloading=true;
+  hit(cur.date,'dl');
+  const btns=[$('mD4k'),$('mD2k'),$('mD1080')];
+  btns.forEach(b=>b.disabled=true);
+  const old=btn.textContent;
+  const prog=$('prog'),fl=$('progFl');
+  prog.hidden=false;fl.style.width='0';
+  try{
+    const r=await fetch(url);
+    if(!r.ok||!r.body)throw new Error('bad');
+    const total=parseInt(r.headers.get('Content-Length')||'0',10);
+    const reader=r.body.getReader();
+    const chunks=[];let received=0;
+    for(;;){
+      const part=await reader.read();
+      if(part.done)break;
+      chunks.push(part.value);received+=part.value.length;
+      if(total>0){const pc=Math.floor(received/total*100);fl.style.width=pc+'%';btn.textContent='下载中 '+pc+'%'}
+      else{fl.style.width='100%';btn.textContent='下载中 '+(received/1048576).toFixed(1)+' MB'}
+    }
+    const blob=new Blob(chunks,{type:'image/jpeg'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='bing-'+cur.date+'-'+suffix+'.jpg';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    btn.textContent='已下载';
+  }catch(e){
+    window.open(url,'_blank','noopener');
+    btn.textContent=old;
+  }
+  setTimeout(()=>{btn.textContent=old;prog.hidden=true;btns.forEach(b=>b.disabled=false);downloading=false},900);
+}
+function closeSheet(){$('sheet').classList.remove('open')}
+function openSheet(res){
+  const box=$('sheetBox');box.textContent='';
+  const[dw,dh]=devRes();
+  const title=document.createElement('div');title.className='sh-t';title.textContent='选择下载版本（本机分辨率 '+dw+'×'+dh+'）';box.appendChild(title);
+  const opt=(main,sub,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=main;const s=document.createElement('span');s.className='sub';s.textContent=sub;b.appendChild(s);b.onclick=()=>{closeSheet();fn()};box.appendChild(b)};
+  opt('下载原图','4K · 3840×2160',()=>startDownload(urlFor('4k'),'4k',$('mD4k')));
+  opt('下载适配图','按本机分辨率 '+dw+'×'+dh+' 裁切生成',()=>startDownload(BING+cur.urlbase+'_UHD.jpg&w='+dw+'&h='+dh,'fit-'+dw+'x'+dh,$('mD4k')));
+  if(res!=='4k')opt('下载所选档位',RES_LABEL[res],()=>startDownload(urlFor(res),res,$('mD'+res)));
+  opt('取消','',closeSheet);
+  $('sheet').classList.add('open');
+}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+function onDownloadTap(res,btn){
+  if(!cur)return;
+  if(isMobile())openSheet(res);
+  else startDownload(urlFor(res),res,btn);
+}
+$('mD4k').onclick=e=>onDownloadTap('4k',e.currentTarget);
+$('mD2k').onclick=e=>onDownloadTap('2k',e.currentTarget);
+$('mD1080').onclick=e=>onDownloadTap('1080',e.currentTarget);
 
 function bars(el,pairs){
   const box=$(el);box.textContent='';
@@ -276,21 +404,6 @@ function bars(el,pairs){
     const fl=document.createElement('div');fl.className='fl';fl.style.width=(n/max*100)+'%';
     const vl=document.createElement('span');vl.className='vl';vl.textContent=n;
     tr.appendChild(fl);row.appendChild(lb);row.appendChild(tr);row.appendChild(vl);
-    box.appendChild(row);
-  });
-}
-function rankList(el,list,fmt){
-  const box=$(el);box.textContent='';
-  list.forEach(([it,n])=>{
-    const row=document.createElement('div');row.className='rank';
-    const img=document.createElement('img');img.src=thumbOf(it);img.alt=it.title;img.loading='lazy';
-    const mid=document.createElement('div');mid.className='rt';
-    const t=document.createElement('div');t.textContent=it.title;
-    const d=document.createElement('div');d.className='rd';d.textContent=it.date;
-    mid.appendChild(t);mid.appendChild(d);
-    const rn=document.createElement('span');rn.className='rn';rn.textContent=fmt(n);
-    row.appendChild(img);row.appendChild(mid);row.appendChild(rn);
-    row.onclick=()=>openModal(it);
     box.appendChild(row);
   });
 }
@@ -320,8 +433,19 @@ function renderStats(){
     }
     const mk=(title,list,fmt)=>{
       const h=document.createElement('h2');h.textContent=title;body.appendChild(h);
-      const div=document.createElement('div');div.id='pop-'+title;body.appendChild(div);
-      rankList(div.id,list.map(([date,n])=>[byDate[date],n]).filter(([it])=>it),fmt);
+      const div=document.createElement('div');body.appendChild(div);
+      list.map(([date,n])=>[byDate[date],n]).filter(([it])=>it).forEach(([it,n])=>{
+        const row=document.createElement('div');row.className='rank';
+        const img=document.createElement('img');img.src=thumbOf(it);img.alt=it.title;img.loading='lazy';
+        const mid=document.createElement('div');mid.className='rt';
+        const t=document.createElement('div');t.textContent=it.title;
+        const d=document.createElement('div');d.className='rd';d.textContent=it.date;
+        mid.appendChild(t);mid.appendChild(d);
+        const rn=document.createElement('span');rn.className='rn';rn.textContent=fmt(n);
+        row.appendChild(img);row.appendChild(mid);row.appendChild(rn);
+        row.onclick=()=>openModal(it,items);
+        div.appendChild(row);
+      });
     };
     mk("浏览最多",s.topView||[],n=>"浏览 "+n);
     mk("下载最多",s.topDl||[],n=>"下载 "+n);
@@ -331,6 +455,7 @@ let statsDone=false;
 function switchView(stats){
   $('viewGallery').hidden=stats;
   $('viewStats').hidden=!stats;
+  $('filterbar').style.display=stats?'none':'';
   $('tabGallery').className='hbtn'+(stats?'':' on');
   $('tabStats').className='hbtn'+(stats?' on':'');
   if(stats&&!statsDone){statsDone=true;renderStats()}
@@ -343,6 +468,7 @@ fetch('data/index.json').then(r=>r.json()).then(list=>{
   items=list;
   items.forEach(it=>{it._topic=topicOf(it.title);it._region=regionOf(it.title);byDate[it.date]=it});
   if(!list.length){$('empty').hidden=false;return}
+  setupHero();
   render();
 }).catch(()=>{$('empty').hidden=false});
 </script>
