@@ -73,7 +73,8 @@
   .pager button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
   .pager button:disabled{opacity:.35;cursor:default}
   .pager .gap{color:var(--muted);padding:0 2px}
-  .pager input{width:56px;background:var(--btnbg);color:var(--text);border:1px solid var(--border);border-radius:2px;padding:7px 8px;font-size:13px;text-align:center}
+  .pager input{width:84px;box-sizing:border-box;background:var(--btnbg);color:var(--text);border:1px solid var(--border);border-radius:2px;padding:7px 8px;font-size:13px;text-align:center;-webkit-appearance:none;appearance:none}
+  .pager input::-webkit-outer-spin-button,.pager input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
   /* 预览弹窗：近黑影院幕 */
   #modal{position:fixed;inset:0;background:rgba(4,4,5,.94);display:none;z-index:10;overflow:auto}
