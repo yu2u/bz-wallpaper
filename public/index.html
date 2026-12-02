@@ -28,8 +28,6 @@
   .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;pointer-events:none}
   .hero .cap .t{font-size:19px;font-weight:600}
   .hero .cap .d{font-size:13px;opacity:.85;margin-top:3px}
-  .hnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(0,0,0,.38);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
-  .hnav.prev{left:10px}.hnav.next{right:10px}
   .dots{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;z-index:2}
   .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
   .dots i.on{background:#fff}
@@ -91,7 +89,6 @@
     .topbar h1{font-size:18px}
     .hbtn{padding:6px 11px}
     .hero .cap .t{font-size:16px}
-    .hnav{width:32px;height:32px;font-size:19px}
     .bar .lb{flex-basis:64px}
     .rank img{width:72px}
     #modal .box{margin:2vh auto}
@@ -118,8 +115,6 @@
   <div id="viewGallery">
     <section class="hero" id="hero" hidden>
       <img id="heroImg" alt="">
-      <button class="hnav prev" id="heroPrev" type="button" aria-label="上一张">‹</button>
-      <button class="hnav next" id="heroNext" type="button" aria-label="下一张">›</button>
       <div class="cap"><div class="t" id="heroTitle"></div><div class="d" id="heroDate"></div></div>
       <div class="dots" id="heroDots"></div>
     </section>
@@ -245,8 +240,6 @@ function restartHero(){startHero()}
 function setupHero(){
   heroList=items.slice(0,8);
   showHero(0);startHero();
-  $('heroPrev').onclick=e=>{e.stopPropagation();showHero(heroIdx-1);restartHero()};
-  $('heroNext').onclick=e=>{e.stopPropagation();showHero(heroIdx+1);restartHero()};
   $('hero').addEventListener('pointerenter',stopHero);
   $('hero').addEventListener('pointerleave',startHero);
   $('hero').onclick=()=>{if(heroList[heroIdx])openModal(heroList[heroIdx],filtered())};
