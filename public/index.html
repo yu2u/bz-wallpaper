@@ -31,7 +31,7 @@
   .hbtn{background:var(--btnbg);color:var(--text);border:1px solid transparent;border-radius:2px;padding:7px 16px;cursor:pointer;font-size:13px;letter-spacing:.12em;transition:background .2s,color .2s}
   .hbtn:hover{border-color:var(--border)}
   .hbtn.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
-  .filterbar{display:flex;gap:10px;align-items:center;max-width:1440px;margin:0 auto;padding:2px 22px 12px}
+  .filterbar{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
   .chips{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:2px;padding:6px 13px;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
@@ -130,7 +130,7 @@
     .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:3px}
     main{padding:12px 10px 44px}
     .topbar header{padding:13px 14px 8px}
-    .filterbar{padding:2px 14px 10px;flex-wrap:wrap}
+    .filterbar{flex-wrap:wrap;margin-top:12px;padding-top:12px}
     .chips{flex:1 1 100%;flex-wrap:wrap;overflow-x:visible;padding-bottom:0}
     .filterbar select{margin-left:auto;max-width:60vw}
     .topbar h1{font-size:19px;letter-spacing:.26em}
@@ -156,10 +156,6 @@
       <button class="hbtn" id="themeBtn" type="button">暗色</button>
     </div>
   </header>
-  <div class="filterbar" id="filterbar">
-    <div class="chips" id="topicChips"></div>
-    <select id="regionSel" aria-label="地区"></select>
-  </div>
 </div>
 <main>
   <div id="viewGallery">
@@ -169,6 +165,10 @@
       <div class="cap" id="heroCap"><div class="t" id="heroTitle"></div><div class="d" id="heroDate"></div></div>
       <div class="dots" id="heroDots"></div>
     </section>
+    <div class="filterbar" id="filterbar">
+      <div class="chips" id="topicChips"></div>
+      <select id="regionSel" aria-label="地区"></select>
+    </div>
     <div class="countrow"><span class="count" id="countText"></span></div>
     <section class="grid" id="grid"></section>
     <div class="empty" id="empty" hidden>暂无壁纸</div>
