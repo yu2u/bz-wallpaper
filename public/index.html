@@ -250,7 +250,7 @@ function showHero(i){
   heroList.forEach((_,j)=>{const d=document.createElement('i');if(j===heroIdx)d.className='on';d.onclick=e=>{e.stopPropagation();showHero(j);restartHero()};dots.appendChild(d)});
 }
 function stopHero(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}
-function startHero(){stopHero();heroTimer=setInterval(()=>{if(!document.hidden)showHero(heroIdx+1)},5000)}
+function startHero(){stopHero();heroTimer=setInterval(()=>{if(!document.hidden)showHero(heroIdx+1)},3000)}
 function restartHero(){startHero()}
 function setupHero(){
   heroList=items.slice(0,8);
