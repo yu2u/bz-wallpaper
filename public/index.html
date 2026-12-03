@@ -248,8 +248,9 @@ const regionOf=t=>classify(REGION_RULES,t,"其他地区");
 function placeOf(title){for(const[,kws]of REGION_RULES){for(const k of kws){if(title.includes(k))return k}}return ""}
 
 
+const API_BASE = location.hostname === 'bz.aabbbcc.cc.cd' ? '' : 'https://bz.aabbbcc.cc.cd';
 function hit(date,type){
-  try{fetch('/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:date,type:type}),keepalive:true}).catch(()=>{})}catch(e){}
+  try{fetch(API_BASE+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:date,type:type}),keepalive:true}).catch(()=>{})}catch(e){}
 }
 
 let items=[], byDate={};
@@ -479,7 +480,7 @@ function renderStats(){
   bars('statRegions',Object.entries(rc).sort((a,b)=>b[1]-a[1]));
   bars('statPlaces',Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,10));
   bars('statMonths',Object.entries(mc).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,12).reverse());
-  fetch('/api/stats').then(r=>r.ok?r.json():null).then(s=>{
+  fetch(API_BASE+'/api/stats').then(r=>r.ok?r.json():null).then(s=>{
     if(!s)return;
     const total=(s.totals&&s.totals.view||0)+(s.totals&&s.totals.dl||0);
     $('popSection').hidden=false;
