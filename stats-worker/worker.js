@@ -1,14 +1,23 @@
 // bz 壁纸站计数后端：记录每张壁纸的浏览/下载次数（只存日期+类型+次数，无用户信息）
 // 路由 bz.aabbbcc.cc.cd/api/* → 本 Worker；存储为 D1 表 hits(date, type, n)
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "86400",
+};
 function json(obj, status) {
   return new Response(JSON.stringify(obj), {
     status: status || 200,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS },
   });
 }
 
 export default {
   async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS });
+    }
     const url = new URL(request.url);
     if (url.pathname === "/api/hit" && request.method === "POST") {
       let body;
